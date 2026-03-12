@@ -1,26 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                           +#               */
-/*    ListTasks.ts                                          +##               */
+/*    todo.ts                                               +##               */
 /*                                                        +###+               */
 /*    By: lucas <lucas@tsiaraso.com>                   +########+             */
 /*                                                         +###+              */
-/*    Created: 2025/03/01 15:20:08 by lucas                  ##+              */
-/*    Updated: 2025/03/01 15:20:08 by lucas                  #+               */
+/*    Created: 2026/03/12 12:36:33 by lucas                  ##+              */
+/*    Updated: 2026/03/12 12:36:33 by lucas                  #+               */
 /*                                                                            */
 /* ************************************************************************** */
 
-import { TaskRepository } from "../infrastructure/TaskRepository";
-import { Task } from "../entities/Task";
+export interface Todo {
+  id: number;
+  title: string;
+  completed: boolean;
+  created_at: string;
+}
 
-export class ListTasks {
-    private taskRepository: TaskRepository;
-
-    constructor(taskRepository: TaskRepository) {
-        this.taskRepository = taskRepository;
-    }
-
-    execute(): Task[] {
-        return this.taskRepository.getAll();
-    }
+export function newTodo(id: number, title: string): Todo {
+  return {
+    id,
+    title,
+    completed: false,
+    created_at: new Date().toISOString(),
+  };
 }

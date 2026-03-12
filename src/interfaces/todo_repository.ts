@@ -1,26 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                           +#               */
-/*    TaskRepository.ts                                     +##               */
+/*    todo_repository.ts                                    +##               */
 /*                                                        +###+               */
 /*    By: lucas <lucas@tsiaraso.com>                   +########+             */
 /*                                                         +###+              */
-/*    Created: 2025/03/01 15:20:08 by lucas                  ##+              */
-/*    Updated: 2025/03/01 15:20:08 by lucas                  #+               */
+/*    Created: 2026/03/12 12:36:33 by lucas                  ##+              */
+/*    Updated: 2026/03/12 12:36:33 by lucas                  #+               */
 /*                                                                            */
 /* ************************************************************************** */
 
-import { Task } from "../entities/Task";
+import { Todo } from "../entities/todo";
 
-export class TaskRepository {
-    private tasks: Task[] = [];
-
-    add(task: Task): Task {
-        this.tasks.push(task);
-        return task;
-    }
-
-    getAll(): Task[] {
-        return this.tasks;
-    }
+export interface ITodoRepository {
+  getAll(): Todo[];
+  getById(id: number): Todo | undefined;
+  save(title: string): Todo;
+  update(id: number, title: string, done: boolean): Todo | undefined;
+  delete(id: number): boolean;
 }
